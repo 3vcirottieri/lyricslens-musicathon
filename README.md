@@ -1,27 +1,28 @@
 # LyricsLens — Musicathon 2026 edition
 
-**One-liner:** Scopri quali brand vivono nei testi della musica — e quanto pesano davvero, incrociando le citazioni (Musixmatch) con le performance reali dei brani (Songstats).
+**Demo:** https://lyricslens-musicathon.netlify.app
+**One-liner:** Discover which brands live in song lyrics — and how much they really weigh, by cross-referencing brand mentions (Musixmatch) with each track's real-world performance (Songstats).
 
-## Cosa fa
-Cerchi un brand (Gucci, Ferrari, Nike…) e scopri le canzoni che lo citano nei testi, con il verso esatto e — grazie ai synced lyrics — il **minuto preciso** della citazione. Poi il **Brand Power Index** ribalta la domanda: non "quanti brani citano un brand" ma "quanto valgono davvero" in stream Spotify, creazioni TikTok e Shazam.
+## What it does
+Search a brand (Gucci, Ferrari, Nike…) and discover the songs that name it in their lyrics, with the exact line and — thanks to time-synced lyrics — the precise timestamp of the mention. Then the **Brand Power Index** flips the question: not "how many tracks mention a brand" but "how much they actually weigh" in Spotify streams, TikTok creates and Shazams, distilled into a single 0–100 score.
 
-## API utilizzate
-- **Musixmatch (core):** `track.search` con `q_lyrics` (ricerca nei testi), `track.subtitle`/`track.lyrics` (verso + minutaggio dai synced lyrics, piano Scale), `artist.search` (risoluzione identità artista via `artist_id`), `track.get` (ISRC).
-- **Songstats (impact):** `tracks/stats` via ISRC — stream, TikTok creates, Shazam, playlist. È il ponte che trasforma le citazioni in valore misurabile.
-- **Spotify + Deezer:** player e cover (Deezer come fallback gratuito, preview 30s).
+## APIs used
+- **Musixmatch (core):** `track.search` with `q_lyrics` (search inside lyrics), `track.subtitle` / `track.lyrics` (verse + timestamp from time-synced lyrics, Scale plan), `artist.search` (artist-identity resolution via `artist_id`), `track.get` (ISRC).
+- **Songstats (impact):** `tracks/stats` via ISRC — streams, TikTok creates, Shazams, playlists. The bridge that turns mentions into measurable value.
+- **Spotify + Deezer:** player and cover art (Deezer as a free fallback, 30s previews).
 
-## Conformità al regolamento
-- **Nessuno storage persistente** del contenuto Musixmatch: solo cache effimera in-memory di sessione (svuotata a ogni cold start). Nessun database.
-- **Demo only**, non commerciale.
-- Attribution Musixmatch e Songstats visibili nell'interfaccia.
+## Rules compliance
+- **No persistent storage** of Musixmatch content: only ephemeral in-session, in-memory cache (cleared on every cold start). No database.
+- **Demo only**, non-commercial.
+- Musixmatch and Songstats attribution visible in the UI.
 
 ## Stack
-Single-page frontend + una Netlify Function come proxy (chiavi mai esposte). Zero dipendenze npm. Deploy su Netlify.
+Single-page frontend + one Netlify Function as a proxy (keys never exposed). Zero npm dependencies. Deployed on Netlify.
 
 ## Env vars
-- `MUSIXMATCH_API_KEY` (richiesta — chiave Scale del contest)
+- `MUSIXMATCH_API_KEY` (required — contest Scale key)
 - `SONGSTATS_API_KEY` (impact layer)
-- `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` (opzionali, player)
+- `SPOTIFY_CLIENT_ID` / `SPOTIFY_CLIENT_SECRET` (optional — player, artist photos and album covers)
 
-## Verifica
-`/api/health` → `{"version":"musicathon-1.0","musixmatch":true,"spotify":true,"songstats":true}`
+## Verify
+`/api/health` → `{"version":"musicathon-5.6","musixmatch":true,"spotify":true,"songstats":true}`
